@@ -1,0 +1,45 @@
+/* =====================================================
+   RESET
+   ===================================================== */
+
+/*
+  Убираем стандартные отступы
+*/
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/*
+  Убираем стили ссылок
+*/
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+/*
+  Убираем список
+*/
+ul {
+  list-style: none;
+}
+
+/*
+  Убираем рамки кнопок
+*/
+button {
+  border: none;
+  background: none;
+  cursor: pointer;
+  font: inherit;
+}
+
+/*
+  Изображения не выходят за контейнер
+*/
+img {
+  max-width: 100%;
+  display: block;
+}

@@ -1,0 +1,78 @@
+.header {
+  border-bottom: 1px solid $color-divider;
+  background-color: $color-white;
+
+  &__wrapper {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    min-height: 88px;
+    padding: 0 16px;
+  }
+
+  &__left,
+  &__right,
+  &__group {
+    display: flex;
+    align-items: center;
+  }
+
+  &__left {
+    flex: 1 1 auto;
+    min-width: 0;
+    gap: 16px;
+  }
+
+  &__right,
+  &__group {
+    gap: 16px;
+  }
+
+  &__logo {
+    display: inline-flex;
+    align-items: center;
+    flex-shrink: 0;
+  }
+
+  &__logo img,
+  &__button img {
+    display: block;
+  }
+
+  &__button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    flex: 0 0 40px;
+  }
+
+  &__button img {
+    width: 40px;
+    height: 40px;
+    object-fit: contain;
+  }
+
+  &__divider {
+    width: 2px;
+    height: 32px;
+    background-color: $color-border;
+    flex-shrink: 0;
+  }
+}
+
+@media (max-width: 767px) {
+  .header {
+    &__group--contacts,
+    &__divider--left {
+      display: none;
+    }
+  }
+}
+
+@media (min-width: $desktop) {
+  .header {
+    display: none;
+  }
+}

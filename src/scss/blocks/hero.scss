@@ -1,0 +1,288 @@
+.hero {
+  padding: 24px 16px 0;
+  background-color: #f8f8f8;
+
+  &__top {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 16px;
+    margin-bottom: 24px;
+  }
+
+  &__title {
+    position: relative;
+    margin: 0;
+    font-weight: 700;
+    font-size: 28px;
+    line-height: 1.4;
+    color: #1b1c21;
+
+    &::before {
+      content: "";
+      position: absolute;
+      left: -16px;
+      top: 0;
+      width: 4px;
+      height: 40px;
+      border-radius: 0 4px 4px 0;
+      background-color: #41f6d7;
+    }
+  }
+
+  &__actions {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    flex-wrap: wrap;
+    gap: 24px;
+    flex-shrink: 0;
+  }
+
+  &__action {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 0;
+    border: none;
+    background: transparent;
+    font: inherit;
+    font-weight: 500;
+    color: #1b1c21;
+    cursor: pointer;
+  }
+
+  &__action-text {
+    white-space: nowrap;
+  }
+
+  &__action-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    flex-shrink: 0;
+
+    img {
+      display: block;
+      width: 40px;
+      height: 40px;
+    }
+  }
+
+  &__tabs {
+    margin-bottom: 24px;
+    overflow: visible;
+  }
+
+  &__tabs-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 12px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  &__tabs-item {
+    flex: 0 0 auto;
+  }
+
+  &__tab {
+    min-height: 40px;
+    padding: 8px 16px;
+    border: 2px solid transparent;
+    border-radius: 6px;
+    background-color: transparent;
+    font: inherit;
+    font-size: 16px;
+    line-height: 1.5;
+    color: #7e7e82;
+    white-space: nowrap;
+    cursor: pointer;
+
+    &--active {
+      border-color: #b8ffec;
+      background-color: #ffffff;
+    }
+  }
+
+  &__content {
+    display: flex;
+    align-items: flex-start;
+    gap: 36px;
+  }
+
+  &__info {
+    flex: 1 1 50%;
+    min-width: 0;
+  }
+
+  &__text {
+    margin: 0 0 16px;
+    font-size: 14px;
+    line-height: 1.45;
+    color: #1b1c21;
+    letter-spacing: 0.2px;
+  }
+
+  &__text--more {
+    margin-bottom: 16px;
+  }
+
+  &__lorem {
+    display: none;
+    margin: 0 0 16px;
+    font-size: 14px;
+    line-height: 1.45;
+    color: #1b1c21;
+    letter-spacing: 0.2px;
+
+    &--visible {
+      display: block;
+    }
+  }
+
+  &__toggle {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 0;
+    border: none;
+    background: transparent;
+    font: inherit;
+    font-size: 16px;
+    font-weight: 500;
+    color: #1b1c21;
+    cursor: pointer;
+  }
+
+  &__toggle-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 24px;
+    height: 24px;
+    flex-shrink: 0;
+
+    img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      transition: transform 0.3s ease;
+    }
+  }
+
+  &__toggle-text {
+    white-space: nowrap;
+  }
+
+  &__toggle--active {
+    .hero__toggle-icon img {
+      transform: rotate(180deg);
+    }
+  }
+
+  &__image-wrapper {
+    flex: 1 1 50%;
+    min-width: 0;
+  }
+
+  &__image {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: 6px;
+    object-fit: cover;
+  }
+}
+
+@media (max-width: 767px) {
+  .hero {
+    &__top {
+      flex-direction: column;
+      align-items: flex-start;
+    }
+
+    &__actions {
+      display: none;
+    }
+
+    &__content {
+      flex-direction: column;
+      gap: 24px;
+    }
+
+    &__tabs-list {
+      flex-wrap: nowrap;
+      overflow-x: auto;
+      padding-bottom: 4px;
+      scrollbar-width: none;
+    }
+
+    &__tabs-list::-webkit-scrollbar {
+      display: none;
+    }
+
+    &__tab {
+      white-space: nowrap;
+    }
+  }
+}
+
+@media (min-width: 768px) and (max-width: 1299px) {
+  .hero {
+    padding: 24px 24px 0;
+
+    &__actions {
+      display: none;
+    }
+
+    &__tabs {
+      overflow-x: auto;
+      scrollbar-width: none;
+      margin-bottom: 32px;
+    }
+
+    &__tabs::-webkit-scrollbar {
+      display: none;
+    }
+
+    &__tabs-list {
+      flex-wrap: nowrap;
+      width: max-content;
+      gap: 0;
+    }
+
+    &__tab {
+      padding: 8px 18px;
+    }
+
+    &__content {
+      display: flex;
+      flex-direction: row;
+      align-items: flex-start;
+      gap: 24px;
+    }
+
+    &__info {
+      flex: 0 0 43%;
+      max-width: 43%;
+    }
+
+    &__image-wrapper {
+      flex: 0 0 calc(57% - 24px);
+      max-width: calc(57% - 24px);
+    }
+  }
+}
+
+@media (min-width: $desktop) {
+  .hero {
+    &__actions {
+      gap: 16px;
+      max-width: 360px;
+    }
+  }
+}

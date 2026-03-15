@@ -1,0 +1,46 @@
+body {
+  font-family: $font-main;
+  font-size: 16px;
+  line-height: 1.4;
+  color: $color-text;
+  background-color: $color-background;
+}
+
+.body--lock {
+  overflow: hidden;
+}
+
+.page {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.section {
+  border-top: 1px solid $color-divider;
+}
+
+.section__header {
+  padding: 16px;
+  background: linear-gradient(90deg, $color-background 0%, $color-white 100%);
+}
+
+.section__title {
+  margin: 0;
+  font-size: 16px;
+  line-height: 24px;
+  font-weight: 400;
+  text-transform: uppercase;
+  color: $color-text-secondary;
+}
+
+@media (min-width: $tablet) {
+  .section__header {
+    padding: 16px 24px;
+  }
+}
+
+@media (min-width: $desktop) {
+  .section__header {
+    padding: 16px 32px;
+  }
+}

@@ -1,0 +1,28 @@
+@import "./base/variables";
+@import "./base/fonts";
+@import "./base/reset";
+@import "./base/global";
+
+/* blocks */
+
+@import "./blocks/layout";
+@import "./blocks/header";
+@import "./blocks/sidebar";
+@import "./blocks/hero";
+@import "./blocks/brands";
+@import "./blocks/services";
+@import "./blocks/prices";
+@import "./blocks/footer";
+@import "./blocks/modal";
+
+.pagination-dot {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background-color: #dddddd;
+  flex: 0 0 12px;
+}
+
+.pagination-dot--active {
+  background-color: #b5b6bc;
+}

@@ -1,0 +1,157 @@
+.prices {
+  &__table {
+    padding: 16px 0 0;
+  }
+
+  &__head {
+    display: none;
+  }
+
+  &__body {
+    display: flex;
+    gap: 16px;
+    overflow-x: auto;
+    padding: 0 16px 8px;
+    scrollbar-width: none;
+
+    &::-webkit-scrollbar {
+      display: none;
+    }
+  }
+
+  &__pagination {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    padding: 8px 16px 16px;
+  }
+
+  &__note {
+    max-width: 421px;
+    padding: 0 16px;
+    margin-bottom: 16px;
+    font-size: 14px;
+    line-height: 20px;
+    color: $color-text;
+  }
+
+  &__offer-link {
+    position: relative;
+    display: inline-block;
+    margin: 0 16px 40px;
+    padding-right: 16px;
+    font-size: 16px;
+    line-height: 24px;
+    font-weight: 500;
+    color: $color-text;
+
+    &::after {
+      content: '›';
+      position: absolute;
+      top: 0;
+      right: 0;
+      color: $color-primary;
+      font-size: 20px;
+      line-height: 24px;
+    }
+  }
+}
+
+.price-card {
+  flex: 0 0 260px;
+  padding: 16px;
+  background: $color-white;
+  border-radius: 6px;
+
+  &__label {
+    display: block;
+    margin-bottom: 4px;
+    color: $color-text-secondary;
+    font-size: 14px;
+    line-height: 16px;
+  }
+
+  &__value {
+    display: block;
+    margin-bottom: 16px;
+    color: $color-text;
+    font-size: 14px;
+    line-height: 20px;
+  }
+
+  &__button {
+    min-width: 119px;
+    height: 32px;
+    padding: 0 16px;
+    border-radius: 16px;
+    background-color: $color-primary;
+    color: $color-white;
+    font-size: 12px;
+    line-height: 24px;
+    font-weight: 700;
+    text-transform: uppercase;
+  }
+}
+
+@media (min-width: $tablet) {
+  .prices {
+    &__table {
+      padding: 24px 24px 0;
+    }
+
+    &__head {
+      display: grid;
+      grid-template-columns: 1.8fr 0.7fr 0.7fr 120px;
+      padding: 0 16px 16px;
+      color: $color-text-secondary;
+      font-size: 14px;
+      line-height: 16px;
+    }
+
+    &__body {
+      display: block;
+      overflow: visible;
+      padding: 0;
+      background: $color-white;
+      border-radius: 6px;
+    }
+
+    &__pagination {
+      display: none;
+    }
+
+    &__note {
+      padding: 24px 24px 0;
+    }
+
+    &__offer-link {
+      margin: 0 24px 47px;
+    }
+  }
+
+  .price-card {
+    display: grid;
+    grid-template-columns: 1.8fr 0.7fr 0.7fr 120px;
+    align-items: center;
+    min-height: 64px;
+    padding: 0 16px;
+    border-radius: 0;
+    border-bottom: 1px solid $color-border;
+
+    &:last-child {
+      border-bottom: none;
+    }
+
+    &__label {
+      display: none;
+    }
+
+    &__value {
+      margin-bottom: 0;
+    }
+
+    &__button {
+      justify-self: end;
+    }
+  }
+}

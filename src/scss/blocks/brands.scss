@@ -1,0 +1,131 @@
+.brands {
+  &__grid {
+    display: flex;
+    gap: 16px;
+    overflow-x: auto;
+    padding: 16px 16px 8px;
+    scrollbar-width: none;
+
+    &::-webkit-scrollbar {
+      display: none;
+    }
+  }
+
+  &__pagination {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    padding: 8px 16px 16px;
+  }
+
+  &__toggle {
+    display: none;
+    align-items: center;
+    gap: 8px;
+    margin: 24px 0 24px 24px;
+    font-size: 16px;
+    line-height: 24px;
+    font-weight: 500;
+    color: $color-text;
+  }
+
+  &__toggle-icon {
+    display: block;
+    width: 24px;
+    height: 24px;
+    transition: transform $transition-default;
+  }
+}
+
+.brands__toggle[aria-expanded='true'] .brands__toggle-icon {
+  transform: rotate(180deg);
+}
+
+.brand-card {
+  flex: 0 0 240px;
+  min-height: 72px;
+  background-color: $color-white;
+  border: 1px solid $color-border;
+  border-radius: 6px;
+
+  &__link {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    min-height: 72px;
+    padding: 16px;
+    color: inherit;
+  }
+
+  &__logo {
+    display: block;
+    width: auto;
+    max-width: 128px;
+    max-height: 32px;
+    height: auto;
+    object-fit: contain;
+  }
+
+  &__btn {
+    width: 40px;
+    height: 40px;
+    flex-shrink: 0;
+  }
+}
+
+@media (min-width: $tablet) and (max-width: 1439px) {
+  .brands {
+    &__grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      overflow: visible;
+      padding: 24px 24px 0;
+    }
+
+    &__pagination {
+      display: none;
+    }
+
+    &__toggle {
+      display: inline-flex;
+    }
+  }
+
+  .brands__grid:not(.brands__grid--expanded) .brand-card:nth-child(n + 7) {
+    display: none;
+  }
+
+  .brand-card {
+    flex: initial;
+    min-width: 0;
+  }
+}
+
+@media (min-width: $desktop) {
+  .brands {
+    &__grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      overflow: visible;
+      padding: 24px 32px 0;
+    }
+
+    &__pagination {
+      display: none;
+    }
+
+    &__toggle {
+      display: inline-flex;
+      margin: 24px 0 32px 32px;
+    }
+  }
+
+  .brands__grid:not(.brands__grid--expanded) .brand-card:nth-child(n + 9) {
+    display: none;
+  }
+
+  .brand-card {
+    flex: initial;
+    min-width: 0;
+  }
+}
